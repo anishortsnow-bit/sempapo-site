@@ -95,6 +95,8 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .hero-sub { margin-top: 22px; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
 .hero-botoes { margin-top: 30px; }
+.hero-comparador { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 14px; border: 2px solid var(--preto); border-radius: 14px; background: var(--branco); color: var(--preto); font-weight: 800; font-size: 15px; text-decoration: none; }
+.hero-comparador svg { width: 18px; height: 18px; flex: none; }
 .hero-nota { margin-top: 14px; font-size: 14px; font-weight: 600; color: rgba(17,17,17,.72); }
 
 /* celular de exemplo */
