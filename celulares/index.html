@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
 <link rel="preload" href="/static/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=202612051823">
-<link rel="stylesheet" href="/static/css/comparador.css?v=202612051823"></head>
+<link rel="stylesheet" href="/static/css/site.css?v=202612060029">
+<link rel="stylesheet" href="/static/css/comparador.css?v=202612060029"></head>
 <body class="pg-celulares">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
@@ -118,5 +118,20 @@
     </div>
   </div>
 </footer>
-<script src="/static/js/comparador.js?v=202612051823"></script></body>
+<script src="/static/js/comparador.js?v=202612060029"></script><script>
+(function () {
+  var ENDERECO = "https://script.google.com/macros/s/AKfycbyMPPLD0oxN_wb0BMiTEM4mSdr4NdxglWD4D0hF0swQv5e-xBQ3_CvWNFnQ3Nmt6er5UQ/exec", PAGINA = "celulares";
+  // Não contam: os acessos do Claude (navegador do app, testes automáticos) e quem abrir uma vez com ?eu=1.
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("eu") === "1") localStorage.setItem("psp_eu", "1");
+    if (q.get("eu") === "0") localStorage.removeItem("psp_eu");
+    if (!ENDERECO || localStorage.getItem("psp_eu") === "1") return;
+    if (location.protocol === "file:" || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+    var ua = navigator.userAgent || "";
+    if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|telegram|electron|claude/i.test(ua)) return;
+    new Image().src = ENDERECO + "?p=" + encodeURIComponent(PAGINA) + "&t=" + Date.now();
+  } catch (e) {}
+})();
+</script></body>
 </html>
